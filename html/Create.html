@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Tạo truyện - Piread</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css"
+          rel="stylesheet">
+
+    <link rel="stylesheet" href="../css/style.css">
+
+</head>
+
+<body>
+
+
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+        <div class="container">
+            <a class="navbar-brand fw-bold" href="home.html">
+                <img src="../images/pireadlogo2.png" alt="Piread" height="50">
+            </a>
+
+            <button class="navbar-toggler" type="button">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+
+            <div class="navbar-nav">
+                <a class="nav-link" href="home.html">Home</a>
+                <a class="nav-link" href="browse.html">Browse</a>
+                <a class="nav-link" href="login.html">Bookmarks</a>
+                <a class="nav-link active" href="login-create.html">Create</a>
+            </div>
+
+            <div class="ms-auto auth-actions">
+                <a href="login.html" class="btn btn-outline-light me-2">Login</a>
+                <a href="register.html" class="btn btn-primary">Sign Up</a>
+            </div>
+        </div>
+    </nav>
+
+
+    <div class="container my-5">
+
+        <h1>Đăng truyện của bạn</h1>
+
+        <p class="text-muted">
+            Chia sẻ câu chuyện của bạn với cộng đồng Piread.
+        </p>
+
+
+        <form>
+
+
+            <div class="mb-3">
+
+                <label class="form-label">
+                    Tên truyện
+                </label>
+
+                <input
+                    type="text"
+                    class="form-control"
+                    placeholder="Nhập tên truyện của bạn"
+                >
+
+            </div>
+
+
+            <div class="mb-3">
+
+                <label class="form-label">
+                    Tên tác giả
+                </label>
+
+                <input
+                    type="text"
+                    class="form-control"
+                    placeholder="Nhập tên của bạn"
+                >
+
+            </div>
+
+
+            <div class="mb-3">
+
+                <label class="form-label">
+                    Thể loại
+                </label>
+
+                <select class="form-select">
+
+                    <option>Giả tưởng</option>
+
+                    <option>Hành động</option>
+
+                    <option>Lãng mạn</option>
+
+                    <option>Phiêu lưu</option>
+
+                    <option>Bí ẩn</option>
+
+                </select>
+
+            </div>
+
+
+            <div class="mb-3">
+
+                <label class="form-label">
+                    Mô tả
+                </label>
+
+                <textarea
+                    class="form-control"
+                    rows="5"
+                    placeholder="Viết mô tả ngắn cho truyện của bạn">
+                </textarea>
+
+            </div>
+
+
+            <div class="mb-3">
+
+                <label class="form-label">
+                    Chương đầu tiên
+                </label>
+
+                <textarea
+                    class="form-control"
+                    rows="10"
+                    placeholder="Viết chương đầu tiên của bạn ở đây">
+                </textarea>
+
+            </div>
+
+
+            <button
+                type="submit"
+                class="btn btn-primary">
+                Đăng truyện
+            </button>
+
+
+        </form>
+
+    </div>
+
+
+</body>
+
+</html>

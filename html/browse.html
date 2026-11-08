@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Duyệt truyện - Piread</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <link rel="stylesheet" href="../css/style.css">
+
+</head>
+
+<body>
+
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+        <div class="container">
+            <a class="navbar-brand fw-bold" href="home.html">
+                <img src="../images/pireadlogo2.png" alt="Piread" height="50">
+            </a>
+
+            <button class="navbar-toggler" type="button">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+
+            <div class="navbar-nav">
+                <a class="nav-link" href="home.html">Home</a>
+                <a class="nav-link active" href="browse.html">Browse</a>
+                <a class="nav-link" href="login.html">Bookmarks</a>
+                <a class="nav-link" href="login-create.html">Create</a>
+            </div>
+
+            <div class="ms-auto auth-actions">
+                <a href="login.html" class="btn btn-outline-light me-2">Login</a>
+                <a href="register.html" class="btn btn-primary">Sign Up</a>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container my-5">
+
+        <h1>Duyệt truyện</h1>
+
+        <p class="text-muted">
+            Khám phá những câu chuyện từ nhiều thể loại khác nhau.
+        </p>
+
+
+        <form class="d-flex mb-5" id="searchForm" action="browse.html" method="get">
+
+            <input
+                type="text"
+                id="novelSearch"
+                name="search"
+                class="form-control me-2"
+                placeholder="Tìm truyện..."
+            >
+
+            <button class="btn btn-primary" type="submit">
+                Tìm
+            </button>
+
+        </form>
+
+        <div id="noResults" class="alert alert-secondary d-none">
+            Không có truyện nào phù hợp với tìm kiếm của bạn.
+        </div>
+
+
+        <div class="row g-4" id="novelGrid">
+
+            <div class="col-md-4">
+
+                <div class="card novel-card">
+
+                    <div class="book-cover">
+                        <img src="../images/TheLastMage.png" alt="Bìa Pháp Sư Cuối Cùng">
+                    </div>
+
+                    <div class="card-body">
+
+                        <h5><a class="novel-title" href="last-mage.html">Pháp Sư Cuối Cùng</a></h5>
+
+                        <p>
+                            Câu chuyện giả tưởng về pháp thuật
+                            và sức mạnh bị cấm.
+                        </p>
+
+                                <a href="last-mage.html"
+                           class="btn btn-primary">
+                            VIEW
+                        </a>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <div class="col-md-4">
+
+                <div class="card novel-card">
+
+                    <div class="book-cover">
+                        <img src="../images/legendsacademy.png" alt="Bìa Học Viện Huyền Thoại">
+                    </div>
+
+                    <div class="card-body">
+
+                        <h5><a class="novel-title" href="academy-legends.html">Học Viện Huyền Thoại</a></h5>
+
+                        <p>
+                            Một học sinh bước vào một trường học
+                            đầy những người mạnh mẽ.
+                        </p>
+
+                                <a href="academy-legends.html"
+                           class="btn btn-primary">
+                            VIEW
+                        </a>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <div class="col-md-4">
+
+                <div class="card novel-card">
+
+                    <div class="book-cover">
+                        <img src="../images/Returnofthehero.jpg" alt="Bìa Sự Trở Lại Của Người Hùng">
+                    </div>
+
+                    <div class="card-body">
+
+                        <h5><a class="novel-title" href="return-hero.html">Sự Trở Lại Của Người Hùng</a></h5>
+
+                        <p>
+                            Một anh hùng đã ngã xuống nhận lại
+                            cơ hội sống thứ hai.
+                        </p>
+
+                                <a href="return-hero.html"
+                           class="btn btn-primary">
+                            VIEW
+                        </a>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            <div class="col-md-4">
+
+                <div class="card novel-card">
+
+                    <div class="book-cover">
+                        <img src="../images/stromboundkingdom.jpg" alt="Bìa Vương Quốc Bão Tố">
+                    </div>
+
+                    <div class="card-body">
+
+                        <h5><a class="novel-title" href="stormbound.html">Vương Quốc Bão Tố</a></h5>
+
+                        <p>
+                            Một công chúa chiến đấu để giành lại vương quốc bay lơ lửng khỏi hố đổ nát.
+                        </p>
+
+                        <a href="stormbound.html" class="btn btn-primary">
+                            VIEW
+                        </a>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            <div class="col-md-4">
+
+                <div class="card novel-card">
+
+                    <div class="book-cover">
+                        <img src="../images/moonlit requiem.jpg" alt="Bìa Khúc Ai Ca Dưới Ánh Trăng">
+                    </div>
+
+                    <div class="card-body">
+
+                        <h5><a class="novel-title" href="moonlit.html">Khúc Ai Ca Dưới Ánh Trăng</a></h5>
+
+                        <p>
+                            Một ca sĩ phát hiện ra những giọng nói từ các vì sao trong bầu trời đêm.
+                        </p>
+
+                        <a href="moonlit.html" class="btn btn-primary">
+                            VIEW
+                        </a>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            <div class="col-md-4">
+
+                <div class="card novel-card">
+
+                    <div class="book-cover">
+                        <img src="../images/ironandash.jpg" alt="Iron and Ash cover">
+                    </div>
+
+                    <div class="card-body">
+
+                        <h5><a class="novel-title" href="iron-ash.html">Sắt Và Tro Tàn</a></h5>
+
+                        <p>
+                            Trong một thế giới của sắt và chiến tranh, một thợ rèn tạo ra một định mệnh mới.
+                        </p>
+
+                        <a href="iron-ash.html" class="btn btn-primary">
+                            VIEW
+                        </a>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <footer class="bg-dark text-white text-center p-4">
+        <p class="mb-0">
+            © 2026 Piread. Đọc. Viết. Khám phá.
+        </p>
+    </footer>
+
+</body>
+
+</html>

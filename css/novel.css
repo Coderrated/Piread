@@ -1,0 +1,60 @@
+.novel-info {
+    margin: 48px auto;
+    max-width: 980px;
+}
+
+.novel-info .novel-cover {
+    width: 100%;
+    max-height: 560px;
+    object-fit: cover;
+}
+
+.novel-info .novel-details {
+    padding: 32px;
+}
+
+.novel-info .novel-details h1 {
+    margin-bottom: 24px;
+}
+
+.novel-info .metadata p {
+    margin-bottom: 8px;
+}
+
+.novel-info .description {
+    line-height: 1.8;
+}
+
+.novel-actions {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-top: 28px;
+}
+
+.like-checkbox {
+    position: absolute;
+    opacity: 0;
+}
+
+.like-button {
+    cursor: pointer;
+}
+
+.like-button .liked-text {
+    display: none;
+}
+
+.like-checkbox:checked + .like-button {
+    background-color: #dc3545;
+    border-color: #dc3545;
+    color: #fff;
+}
+
+.like-checkbox:checked + .like-button .like-text {
+    display: none;
+}
+
+.like-checkbox:checked + .like-button .liked-text {
+    display: inline;
+}
