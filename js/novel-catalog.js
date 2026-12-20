@@ -223,7 +223,13 @@
         profile.classList.remove("d-none");
         document.title = `${novel.title} - Piread`;
         document.getElementById("novelTitle").textContent = novel.title;
-        document.getElementById("novelGenres").textContent = novel.genres.join(" · ");
+        const genreContainer = document.getElementById("novelGenres");
+        genreContainer.replaceChildren(...novel.genres.map((genre) => {
+            const tag = document.createElement("span");
+            tag.className = "novel-genre-tag";
+            tag.textContent = genre;
+            return tag;
+        }));
         document.getElementById("novelStatus").textContent = novel.status || "Đang cập nhật";
         document.getElementById("novelAuthor").textContent = novel.author || "Chưa cập nhật";
         document.getElementById("novelChapterCount").textContent =
