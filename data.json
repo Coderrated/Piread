@@ -1,0 +1,173 @@
+{
+  "novels": [
+    {
+      "id": "last-mage",
+      "title": "Quỉ Bí Chi Chủ",
+      "cover": "../images/lord-of-the-mysteries.png",
+      "author": "Cuttlefish That Loves Diving",
+      "genres": ["Fantasy"],
+      "status": "Đang cập nhật",
+      "chapterCount": 2,
+      "summary": "Trong một thế giới đầy bí ẩn, một con người bỗng thức dậy và bị cuốn vào những nghi lễ cổ xưa. Trên con đường tìm kiếm sự thật, anh phải đối mặt với siêu nhiên, bí mật và chính số phận của mình.",
+      "cardSummary": "Một con người tỉnh dậy trong thế giới của bí ẩn, ma thuật và những lực lượng siêu nhiên.",
+      "cardMeta": "Fantasy • 2 chương",
+      "featured": true,
+      "bookmarked": true,
+      "chapters": [
+        {
+          "number": 1,
+          "paragraphs": [
+            "Mặt trăng lơ lửng phía trên những tòa tháp im lặng khi vị pháp sư cuối cùng mở cuốn sách cổ.",
+            "Những trang sách chứa một lời cảnh báo được viết bằng ngôn ngữ mà không học giả còn sống nào có thể hiểu. Thế nhưng, ma thuật vẫn đáp lại khi anh đưa tay chạm vào nó.",
+            "Bên ngoài những bức tường, một thứ gì đó chuyển động trong bóng tối. Anh hít sâu, đóng cuốn sách lại và bước về phía màn đêm đang chờ đợi.",
+            "Cơn gió lạnh tràn qua những ô cửa vỡ, mang theo tro bụi từ thung lũng bên dưới. Vị pháp sư đặt một tay lên cuốn sách và cảm nhận nhịp đập dưới lớp bìa da, giống như một trái tim đang chờ được đánh thức.",
+            "Trên trang cuối cùng, một dòng chữ bạc hiện lên: Khi những vì sao chuyển thành màu đen, hãy tìm ngọn lửa đã bị che giấu khỏi thế giới.",
+            "Anh gom một chiếc áo choàng, chiếc đèn pha lê nhỏ và tấm bản đồ cuối cùng của vương quốc cổ. Trước khi rời đi, anh ngoái nhìn tòa tháp nơi mình đã nhiều năm nghiên cứu trong cô độc.",
+            "Đột nhiên, một cái bóng chuyển động giữa những cột đá xa xa. Vị pháp sư nâng cây trượng lên, một vòng sáng mỏng hình thành quanh chân anh khi kẻ thù đầu tiên bước qua ngưỡng cửa."
+          ]
+        },
+        {
+          "number": 2,
+          "paragraphs": [
+            "Cái bóng đầu tiên bước qua ngưỡng cửa tòa tháp mà không gây ra một tiếng động. Hình dáng của nó gần giống con người, nhưng khói đen cuộn quanh đôi vai, còn hai đốm sáng nhợt nhạt nhìn ra từ dưới chiếc mũ trùm.",
+            "Vị pháp sư giơ cây trượng và triệu hồi một bức tường lửa xanh. Sinh vật dừng lại bên rìa ngọn lửa rồi mỉm cười, như thể nó đã chờ anh bộc lộ sức mạnh từ lâu.",
+            "\"Ngươi đang mang theo cuốn sách,\" nó thì thầm. \"Điều đó có nghĩa là ngọn lửa bị che giấu đã chọn một người canh giữ mới.\"",
+            "Cuốn sách cổ tự mở ra. Những trang giấy xoay cuồng trong gió cho đến khi một tấm bản đồ xuất hiện, chỉ đường mòn hẹp xuyên qua thung lũng và một dấu hiệu bên dưới tàn tích của đài quan sát bỏ hoang.",
+            "Trước khi cái bóng kịp di chuyển, vị pháp sư áp chiếc đèn pha lê xuống sàn. Ánh sáng bùng lên khắp tòa tháp, xua tan bóng tối và khiến nền đá dưới chân anh nứt vỡ.",
+            "Anh rơi xuyên qua sàn nhà vỡ và đáp xuống một căn phòng bị lãng quên bên dưới tòa tháp. Xung quanh là những kệ sách chất đầy các lọ thủy tinh niêm phong, mỗi lọ chứa một vì sao nhỏ lập lòe như ngọn nến bị giam cầm.",
+            "Một chiếc lọ bắt đầu phát sáng mạnh hơn những chiếc còn lại. Khi anh chạm vào lớp thủy tinh, một giọng nói vang lên từ bên trong: \"Đài quan sát không hề trống rỗng. Hãy nhanh lên trước khi nhật thực bắt đầu.\"",
+            "Vị pháp sư cầm lấy chiếc lọ, trèo qua lỗ thủng trên bức tường đổ nát và tiến vào thung lũng trước bình minh. Phía sau, tòa tháp bùng cháy bằng ngọn lửa xanh lạnh, còn cái bóng bám theo đủ gần để anh nghe thấy tiếng bước chân của nó."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "omniscient-reader",
+      "title": "Toàn Trí Độc Giả",
+      "cover": "../images/omniscient-reader.png",
+      "author": "Sing Shong",
+      "genres": ["Fantasy", "Hành động"],
+      "status": "Đang cập nhật",
+      "chapterCount": 0,
+      "summary": "Một độc giả bước vào thế giới tận thế vốn chỉ tồn tại trong cuốn tiểu thuyết mình từng đọc, nơi kiến thức về câu chuyện có thể trở thành chìa khóa để sống sót.",
+      "cardSummary": "Một độc giả bước vào thế giới tận thế vốn chỉ tồn tại trong cuốn tiểu thuyết mình từng đọc.",
+      "cardMeta": "Fantasy • Đang cập nhật",
+      "featured": true,
+      "bookmarked": false,
+      "chapters": []
+    },
+    {
+      "id": "shadow-slave",
+      "title": "Nô Lệ Bóng Tối",
+      "cover": "../images/shadow-slave.png",
+      "author": "Guiltythree",
+      "genres": ["Dark Fantasy"],
+      "status": "Đang cập nhật",
+      "chapterCount": 0,
+      "summary": "Một hành trình giả tưởng u tối về những bí mật, sức mạnh và cuộc chiến để thoát khỏi bóng tối.",
+      "cardMeta": "Dark Fantasy • Tập 1",
+      "featured": true,
+      "bookmarked": false,
+      "chapters": []
+    },
+    {
+      "id": "academy-legends",
+      "title": "Thiên Tài Tốc Biến Của Học Viện Ma Pháp",
+      "cover": "../images/magic-academy-speedster.png",
+      "author": "Eunmil",
+      "genres": ["Fantasy", "Học viện ma pháp"],
+      "status": "Đang cập nhật",
+      "chapterCount": 18,
+      "views": "12.8K",
+      "summary": "Một thiên tài ma pháp có thể thi triển phép trong chớp mắt bước vào học viện để đối mặt với những thử thách mới và khám phá giới hạn năng lực của mình.",
+      "cardSummary": "Một thiên tài ma pháp có thể thi triển phép trong chớp mắt bước vào học viện để đối mặt với những thử thách mới.",
+      "featured": false,
+      "bookmarked": true,
+      "chapters": [
+        {
+          "number": 1,
+          "paragraphs": [
+            "Những tiếng chuông của học viện vang lên trước bình minh, gọi tất cả học sinh đến đại sảnh.",
+            "Nhân vật chính vội vã băng qua sân trường, tay nắm chặt lá thư bí ẩn xuất hiện trước cửa phòng ký túc xá.",
+            "Ở cuối đại sảnh, hiệu trưởng đang đứng cạnh một cánh cửa bạc bị khóa.",
+            "Những ký hiệu màu xanh kỳ lạ phát sáng trên lá thư khi cậu bước đến gần. Không học sinh nào khác nhận ra ánh sáng ấy, kể cả khi nó lan rộng trên nền đá.",
+            "Hiệu trưởng giơ một tay lên và cánh cửa bạc mở ra bằng âm thanh kim loại trầm đục. Phía sau là một cầu thang dẫn xuống bên dưới học viện, nơi không khí phảng phất mùi mưa và ma thuật cổ xưa.",
+            "\"Em không được mời đến đây một cách tình cờ,\" hiệu trưởng nói. \"Có thứ gì đó bên dưới ngôi trường này đã thức tỉnh, và nó biết tên em.\"",
+            "Gấp lá thư cẩn thận bỏ vào túi áo, cậu đi theo thầy vào bóng tối. Phía trên, chuông học viện im bặt, còn mọi ngọn nến trong hành lang đồng loạt tắt phụt."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "return-hero",
+      "title": "Ánh Sáng Cuối Con Đường",
+      "cover": "../images/beginning-after-the-end.png",
+      "author": "TurtleMe",
+      "genres": ["Fantasy", "Phiêu lưu"],
+      "status": "Đang cập nhật",
+      "chapterCount": 1,
+      "summary": "Sau một cuộc đời huy hoàng, một chiến binh được trao cơ hội bắt đầu lại trong thế giới tràn ngập ma thuật. Mang theo ký ức và quyết tâm, anh bước vào hành trình mới để tìm con đường của riêng mình.",
+      "cardSummary": "Sau một cuộc đời huy hoàng, một chiến binh bắt đầu hành trình mới trong thế giới tràn ngập ma thuật.",
+      "cardMeta": "Fantasy • Đang cập nhật",
+      "featured": true,
+      "bookmarked": false,
+      "chapters": [
+        {
+          "number": 1,
+          "paragraphs": [
+            "Người anh hùng trở về ngôi làng nơi hành trình của anh từng bắt đầu.",
+            "Mọi thứ trông vẫn quen thuộc, nhưng người dân không còn nhớ tên anh.",
+            "Anh siết chặt thanh kiếm cũ và một lần nữa bước về phía con đường núi.",
+            "Cơn mưa đã rửa sạch bụi trên những mái nhà, để lộ những viên ngói đỏ giống hệt ký ức tuổi thơ. Ngay cả tháp chuông cũ vẫn nghiêng về phía những ngọn đồi phía đông, dù không còn tiếng chuông nào vang lên từ khung gỗ nứt vỡ.",
+            "Tại cổng làng, một người lính trẻ hạ ngọn giáo xuống. Cậu nhìn gương mặt người anh hùng rồi nhìn thanh kiếm sờn cũ bên hông anh, như thể cả hai thuộc về một câu chuyện cậu từng nghe từ rất lâu.",
+            "\"Con đường lên núi đã bị phong tỏa,\" người lính cảnh báo. \"Đêm nào cũng có thứ gì đó đốt lửa phía trên rìa rừng.\"",
+            "Người anh hùng nhìn về đỉnh núi tối tăm. Một ánh đỏ nhỏ lập lòe giữa những đám mây, và một giọng nói quen thuộc dường như đang gọi tên anh từ nơi xa xôi bên ngoài ngôi làng.",
+            "Anh cảm ơn người lính, bước qua cổng và bắt đầu leo núi. Lần này, anh sẽ tìm ra kẻ đã xóa quá khứ của mình và lý do con đường lại đưa anh trở về quê nhà."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "stormbound",
+      "title": "Hoa Sơn Tái Khởi",
+      "cover": "../images/mount-hua-rebirth.png",
+      "author": "Chưa cập nhật",
+      "genres": ["Kiếm hiệp", "Tu tiên", "Hành động"],
+      "status": "Đang cập nhật",
+      "chapterCount": 0,
+      "summary": "Sau những biến cố lớn, các cao thủ Hoa Sơn phải đứng lên, đoàn kết và tái khởi vinh quang của môn phái. Trên con đường võ học đầy cạnh tranh, kiếm khách, thầy trò và đồng môn cùng chống lại hiểm họa đang dần phủ bóng.",
+      "cardSummary": "Hoa Sơn đoàn kết để tái khởi vinh quang của môn phái.",
+      "featured": false,
+      "bookmarked": false,
+      "chapters": []
+    },
+    {
+      "id": "moonlit",
+      "title": "Góc Nhìn Của Tác Giả",
+      "cover": "../images/author-pov.png",
+      "author": "Entrail_JI",
+      "genres": ["Hành động", "Fantasy", "Siêu nhiên"],
+      "status": "Đang cập nhật",
+      "chapterCount": 0,
+      "summary": "Một câu chuyện được kể lại qua góc nhìn của tác giả, nơi ranh giới giữa người sáng tạo và nhân vật dần trở nên mờ nhạt. Khi thế giới trong truyện sống dậy, quyết định của tác giả có thể thay đổi số phận của tất cả.",
+      "cardSummary": "Tác giả đứng trước thế giới mà chính mình đã tạo ra.",
+      "featured": false,
+      "bookmarked": false,
+      "chapters": []
+    },
+    {
+      "id": "iron-ash",
+      "title": "Dù Rơi Vào Truyện Kinh Dị, Tôi Vẫn Phải Đi Làm",
+      "cover": "../images/horror-office.png",
+      "author": "Chưa cập nhật",
+      "genres": ["Kinh dị", "Siêu nhiên", "Văn phòng"],
+      "status": "Đang cập nhật",
+      "chapterCount": 0,
+      "summary": "Một nhân viên bình thường bất ngờ rơi vào một truyện kinh dị nơi công việc vẫn phải tiếp tục. Giữa những hiện tượng siêu nhiên và áp lực văn phòng, anh buộc phải tồn tại, hoàn thành nhiệm vụ và tìm cách thoát khỏi câu chuyện.",
+      "cardSummary": "Rơi vào truyện kinh dị, nhưng công việc vẫn phải được hoàn thành.",
+      "featured": false,
+      "bookmarked": false,
+      "chapters": []
+    }
+  ]
+}

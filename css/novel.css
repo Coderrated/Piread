@@ -1,60 +1,341 @@
 .novel-info {
-    margin: 48px auto;
-    max-width: 980px;
+    max-width: 1120px;
+    margin: 36px auto 72px;
+}
+
+.novel-nav {
+    min-height: 74px;
+}
+
+.novel-profile {
+    display: grid;
+    grid-template-columns: minmax(260px, 38%) minmax(0, 62%);
+    overflow: hidden;
+    border: 1px solid rgba(255, 255, 255, 0.09);
+    border-radius: 18px;
+    background: #1b2c43;
+    box-shadow: 0 24px 60px rgba(5, 13, 24, 0.28);
+}
+
+.novel-cover-column {
+    padding: 26px;
+    background:
+        radial-gradient(circle at 20% 15%, rgba(14, 165, 233, 0.16), transparent 36%),
+        #14243a;
+}
+
+.novel-cover-frame {
+    height: 520px;
+    border-radius: 12px;
+    overflow: hidden;
+    background: #0d1b2a;
+    box-shadow: 0 18px 32px rgba(5, 13, 24, 0.38);
 }
 
 .novel-info .novel-cover {
     width: 100%;
-    max-height: 560px;
+    height: 100%;
     object-fit: cover;
+    object-position: center 20%;
+    display: block;
 }
 
 .novel-info .novel-details {
-    padding: 32px;
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    padding: 42px 44px 36px;
+}
+
+.novel-heading {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 24px;
+}
+
+.novel-kicker {
+    display: block;
+    margin-bottom: 9px;
+    color: #38bdf8;
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
 }
 
 .novel-info .novel-details h1 {
-    margin-bottom: 24px;
+    max-width: 560px;
+    margin: 0;
+    font-size: clamp(2rem, 4vw, 3.25rem);
+    line-height: 1.05;
+    letter-spacing: -0.035em;
 }
 
-.novel-info .metadata p {
-    margin-bottom: 8px;
+.status-badge {
+    flex: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 4px;
+    padding: 7px 10px;
+    border: 1px solid rgba(56, 189, 248, 0.24);
+    border-radius: 999px;
+    background: rgba(14, 165, 233, 0.08);
+    color: #d8e9ed;
+    font-size: 0.78rem;
+}
+
+.status-badge > span:first-child {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: #62c6a3;
+    box-shadow: 0 0 0 3px rgba(98, 198, 163, 0.12);
+}
+
+.novel-info .metadata {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    margin: 32px 0 28px;
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.novel-info .metadata div {
+    padding: 18px 18px 16px 0;
+}
+
+.novel-info .metadata div + div {
+    padding-left: 18px;
+    border-left: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.novel-info .metadata dt {
+    margin-bottom: 5px;
+    color: #93a6bc;
+    font-size: 0.76rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+}
+
+.novel-info .metadata dd {
+    margin: 0;
+    color: #fff;
+    font-weight: 600;
+}
+
+.description-section h2 {
+    margin-bottom: 10px;
+    font-size: 1rem;
 }
 
 .novel-info .description {
-    line-height: 1.8;
+    max-width: 640px;
+    margin: 0;
+    color: #d5deea;
+    line-height: 1.75;
+}
+
+.reading-panel {
+    margin-top: auto;
+    padding-top: 30px;
+}
+
+.chapter-list-section {
+    margin-top: 24px;
+}
+
+.chapter-list-section .list-group-item {
+    background: #14243a;
+    border-color: rgba(255, 255, 255, 0.1);
+    color: #e8eef7;
+}
+
+.chapter-list-section .list-group-item a {
+    color: inherit;
+    text-decoration: none;
+}
+
+.chapter-list-section .list-group-item a:hover {
+    color: #38bdf8;
+}
+
+.chapter-reader {
+    max-width: 900px;
+}
+
+.chapter-reader .card {
+    overflow: hidden;
+    border: 1px solid rgba(255, 255, 255, 0.09);
+    border-radius: 16px;
+}
+
+.chapter-reader .card-body {
+    padding: clamp(24px, 5vw, 48px);
+}
+
+.chapter-content {
+    color: #e8eef7;
+    font-size: 1.08rem;
+    line-height: 1.9;
+}
+
+.chapter-content p {
+    margin-bottom: 1.4rem;
+}
+
+.chapter-navigation {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    margin-top: 32px;
 }
 
 .novel-actions {
     display: flex;
-    gap: 12px;
+    align-items: center;
+    gap: 10px;
     flex-wrap: wrap;
-    margin-top: 28px;
 }
 
-.like-checkbox {
-    position: absolute;
-    opacity: 0;
+.novel-actions .btn {
+    min-height: 44px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
 }
 
-.like-button {
-    cursor: pointer;
+.novel-actions .btn-primary {
+    min-width: 142px;
 }
 
-.like-button .liked-text {
-    display: none;
+@media (max-width: 991.98px) {
+    .novel-info {
+        max-width: 760px;
+    }
+
+    .novel-profile {
+        grid-template-columns: 42% minmax(0, 58%);
+    }
+
+    .novel-cover-column {
+        padding: 18px;
+    }
+
+    .novel-cover-frame {
+        height: 460px;
+    }
+
+    .novel-info .novel-details {
+        padding: 32px 28px 28px;
+    }
+
+    .novel-heading {
+        display: block;
+    }
+
+    .status-badge {
+        margin-top: 16px;
+    }
+
+    .novel-info .metadata {
+        grid-template-columns: 1fr;
+    }
+
+    .novel-info .metadata div {
+        padding: 12px 0;
+    }
+
+    .novel-info .metadata div + div {
+        padding-left: 0;
+        border-left: 0;
+        border-top: 1px solid rgba(255, 255, 255, 0.08);
+    }
 }
 
-.like-checkbox:checked + .like-button {
-    background-color: #dc3545;
-    border-color: #dc3545;
-    color: #fff;
+@media (max-width: 767.98px) {
+    .novel-info {
+        margin-top: 24px;
+    }
+
+    .novel-profile {
+        grid-template-columns: 1fr;
+    }
+
+    .novel-cover-column {
+        padding: 16px;
+    }
+
+    .novel-cover-frame {
+        height: auto;
+        aspect-ratio: 4 / 5;
+        max-height: 620px;
+    }
+
+    .novel-info .novel-details {
+        padding: 28px 22px 24px;
+    }
+
+    .novel-info .novel-details h1 {
+        font-size: clamp(2rem, 10vw, 2.8rem);
+    }
+
+    .novel-info .metadata {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        margin: 24px 0;
+    }
+
+    .novel-info .metadata div {
+        padding: 14px 8px 12px 0;
+    }
+
+    .novel-info .metadata div + div {
+        padding-left: 12px;
+        border-top: 0;
+        border-left: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .reading-panel {
+        margin-top: 8px;
+    }
+
+    .novel-actions {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .novel-actions .btn-primary {
+        grid-column: 1 / -1;
+        width: 100%;
+    }
+
+    .auth-actions {
+        margin-top: 12px;
+    }
 }
 
-.like-checkbox:checked + .like-button .like-text {
-    display: none;
-}
+@media (max-width: 420px) {
+    .novel-info .metadata {
+        grid-template-columns: 1fr;
+    }
 
-.like-checkbox:checked + .like-button .liked-text {
-    display: inline;
+    .novel-info .metadata div {
+        padding: 11px 0;
+    }
+
+    .novel-info .metadata div + div {
+        padding-left: 0;
+        border-left: 0;
+        border-top: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .novel-actions {
+        grid-template-columns: 1fr;
+    }
+
+    .novel-actions .btn-primary {
+        grid-column: auto;
+    }
 }

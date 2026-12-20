@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Truyện - Piread</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/novel.css">
+    <script src="../js/novel-likes.js" defer></script>
+    <script src="../js/novel-bookmarks.js" defer></script>
+    <script src="../js/novel-catalog.js" defer></script>
+</head>
+<body data-catalog-page="novel">
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark novel-nav">
+        <div class="container">
+            <a class="navbar-brand fw-bold" href="home.html"><img src="../images/pireadlogo2.png" alt="Piread" height="50"></a>
+            <div class="navbar-nav">
+                <a class="nav-link" href="home.html">Trang chủ</a>
+                <a class="nav-link" href="browse.html">Duyệt truyện</a>
+                <a class="nav-link" href="bookmark.html">Thư viện</a>
+                <a class="nav-link" href="Create.html">Sáng tác</a>
+            </div>
+            <div class="ms-auto auth-actions">
+                <a href="login.html" class="btn btn-outline-light">Đăng nhập</a>
+                <a href="register.html" class="btn btn-primary">Đăng ký</a>
+            </div>
+        </div>
+    </nav>
+
+    <main class="container novel-info">
+        <div id="catalogError" class="alert alert-danger d-none" role="alert"></div>
+        <div id="novelNotFound" class="alert alert-secondary d-none" role="status">
+            Không tìm thấy truyện này. <a href="browse.html">Quay lại trang truyện</a>
+        </div>
+        <article class="novel-profile d-none" id="novelProfile">
+            <div class="novel-cover-column">
+                <div class="novel-cover-frame">
+                    <img class="novel-cover" id="novelCover" src="" alt="">
+                </div>
+            </div>
+            <div class="novel-details">
+                <div class="novel-heading">
+                    <div>
+                        <span class="novel-kicker" id="novelGenres"></span>
+                        <h1 id="novelTitle"></h1>
+                    </div>
+                    <span class="status-badge"><span aria-hidden="true"></span><span id="novelStatus"></span></span>
+                </div>
+
+                <dl class="metadata">
+                    <div><dt>Tác giả</dt><dd id="novelAuthor"></dd></div>
+                    <div><dt>Chương</dt><dd id="novelChapterCount"></dd></div>
+                    <div><dt>Lượt đọc</dt><dd id="novelViews"></dd></div>
+                </dl>
+
+                <section class="description-section" aria-labelledby="description-heading">
+                    <h2 id="description-heading">Giới thiệu</h2>
+                    <p class="description" id="novelSummary"></p>
+                </section>
+
+                <div class="reading-panel">
+                    <div class="novel-actions">
+                        <a href="#" class="btn btn-primary" id="readFirstChapter">Đọc chương đầu</a>
+                        <button type="button" class="btn btn-outline-light novel-bookmark" id="detailBookmarkButton" aria-pressed="false">
+                            <span class="novel-bookmark-icon" aria-hidden="true"></span>
+                            <span class="novel-bookmark-label"></span>
+                        </button>
+                        <button type="button" class="btn btn-outline-light novel-like" id="detailLikeButton">
+                            <span class="novel-like-heart" aria-hidden="true"></span>
+                            <span class="novel-like-label"></span>
+                            <span class="novel-like-count"></span>
+                        </button>
+                    </div>
+                    <section class="chapter-list-section d-none" id="chapterListSection">
+                        <h2 class="h5">Danh sách chương</h2>
+                        <ul class="list-group" id="novelChapterList"></ul>
+                    </section>
+                </div>
+            </div>
+        </article>
+    </main>
+</body>
+</html>

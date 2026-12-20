@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chương truyện - Piread</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/novel.css">
+    <script src="../js/novel-catalog.js" defer></script>
+</head>
+<body data-catalog-page="chapter">
+    <nav class="navbar navbar-dark bg-dark">
+        <div class="container">
+            <a class="navbar-brand" href="home.html"><img src="../images/pireadlogo2.png" alt="Piread" height="50"></a>
+            <a class="btn btn-outline-light d-none" id="chapterNovelLink" href="#">Quay lại truyện</a>
+        </div>
+    </nav>
+
+    <main class="container chapter-reader my-5">
+        <div id="catalogError" class="alert alert-danger d-none" role="alert"></div>
+        <div id="chapterNotFound" class="alert alert-secondary d-none" role="status">
+            Không tìm thấy chương này. <a href="browse.html">Quay lại trang truyện</a>
+        </div>
+        <article class="card d-none" id="chapterReader">
+            <div class="card-body">
+                <h1 class="h2" id="chapterNovelTitle"></h1>
+                <h2 class="h4 text-muted mb-4" id="chapterHeading"></h2>
+                <div class="chapter-content" id="chapterContent"></div>
+                <nav class="chapter-navigation" aria-label="Điều hướng chương">
+                    <a class="btn btn-outline-light d-none" id="previousChapter" href="#">Chương trước</a>
+                    <a class="btn btn-primary d-none" id="nextChapter" href="#">Chương tiếp theo</a>
+                </nav>
+            </div>
+        </article>
+    </main>
+</body>
+</html>

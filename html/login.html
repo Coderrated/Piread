@@ -1,70 +1,76 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="vi">
 <head>
-
     <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <meta name="viewport"
-          content="width=device-width, initial-scale=1.0">
-
-    <title>Login - Piread</title>
+    <title>Đăng nhập - Piread</title>
 
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css"
           rel="stylesheet">
 
-    <link rel="stylesheet" href="../css/login.css">
+    <link rel="stylesheet" href="../css/auth.css">
 
+    <script src="../js/register.js" defer></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" defer></script>
 </head>
 
 <body>
 
     <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
         <div class="container">
-            <a class="navbar-brand fw-bold" href="home.html">
-                <img src="../images/pireadlogo2.png" alt="Piread" height="50">
+
+            <a class="navbar-brand fw-bold" href="home.html" aria-label="Trang chủ Piread">
+                <img src="../images/pireadlogo2.png" alt="Piread">
             </a>
 
-            <button class="navbar-toggler" type="button">
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNavigation"
+                    aria-controls="mainNavigation" aria-expanded="false" aria-label="Mở điều hướng">
                 <span class="navbar-toggler-icon"></span>
             </button>
 
-            <div class="navbar-nav">
-                <a class="nav-link" href="home.html">Home</a>
-                <a class="nav-link" href="browse.html">Browse</a>
-                <a id="bookmarks" class="nav-link" href="login.html">Bookmarks</a>
-                <a id="create" class="nav-link" href="login-create.html">Create</a>
+            <div class="collapse navbar-collapse" id="mainNavigation">
+                <div class="navbar-nav">
+                    <a class="nav-link" href="home.html">Trang chủ</a>
+                    <a class="nav-link" href="browse.html">Duyệt truyện</a>
+                    <a class="nav-link" href="bookmark.html">Thư viện</a>
+                    <a class="nav-link" href="Create.html">Sáng tác</a>
+                </div>
+
+                <div class="ms-lg-auto auth-actions">
+                    <a href="login.html" class="btn btn-outline-light" aria-current="page">Đăng nhập</a>
+                    <a href="register.html" class="btn btn-primary">Đăng ký</a>
+                </div>
             </div>
 
-            <div class="ms-auto auth-actions">
-                <a href="login.html" class="btn btn-outline-light me-2">Login</a>
-                <a href="register.html" class="btn btn-primary">Sign Up</a>
-            </div>
         </div>
     </nav>
+
 
     <div class="container">
 
         <div class="login-box">
 
-            <h2 class="mb-4">
-                Login
-            </h2>
+            <img class="auth-brand" src="../images/pireadlogo2.png" alt="">
+            <p class="auth-eyebrow">Chào mừng trở lại</p>
+            <h2>Đăng nhập</h2>
+            <p class="auth-intro">Tiếp tục đọc và sáng tác cùng Piread.</p>
 
+            <div id="message" class="alert d-none" aria-live="polite"></div>
 
-            <form action="bookmark.html" method="get">
+            <form id="loginForm">
 
                 <div class="mb-3">
 
-                    <label class="form-label">
-                        Email
-                    </label>
+                    <label class="form-label" for="email">Email</label>
 
                     <input
                         type="email"
-                        name="email"
+                        id="email"
                         required
                         class="form-control"
-                        placeholder="Enter your email"
+                        placeholder="you@example.com"
+                        autocomplete="email"
                     >
 
                 </div>
@@ -72,45 +78,35 @@
 
                 <div class="mb-3">
 
-                    <label class="form-label">
-                        Password
-                    </label>
+                    <label class="form-label" for="password">Mật khẩu</label>
 
                     <input
                         type="password"
-                        name="password"
+                        id="password"
                         required
                         class="form-control"
-                        placeholder="Enter your password"
+                        placeholder="Nhập mật khẩu"
+                        autocomplete="current-password"
                     >
 
                 </div>
 
 
-                <button
-                    type="submit"
-                    class="btn btn-primary w-100">
-                    Login
+                <button type="submit" class="btn btn-primary w-100">
+                    Đăng nhập
                 </button>
 
             </form>
 
 
             <p class="text-center mt-3">
-
-                Don't have an account?
-
-                <a href="register.html">
-                    Sign Up
-                </a>
-
+                Chưa có tài khoản?
+                <a href="register.html">Đăng ký</a>
             </p>
 
         </div>
 
     </div>
 
-
 </body>
-
 </html>
