@@ -1,0 +1,1768 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101522">
+  <title>Face Check | Piread</title>
+
+  <style>
+    :root {
+      color-scheme: dark;
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: #101522;
+      color: #eef2ff;
+      font-synthesis: none;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      min-height: 100vh;
+      margin: 0;
+      padding: 40px 20px;
+      background:
+        radial-gradient(ellipse at 50% -20%, rgba(56, 189, 248, .17), transparent 55%),
+        #101522;
+    }
+
+    main {
+      width: min(100%, 780px);
+      margin: 0 auto;
+    }
+
+    .eyebrow {
+      margin: 0 0 10px;
+      color: #7dd3fc;
+      font-size: .78rem;
+      font-weight: 750;
+      letter-spacing: .14em;
+      text-align: center;
+      text-transform: uppercase;
+    }
+
+    h1 {
+      margin: 0;
+      font-size: clamp(2rem, 6vw, 3rem);
+      letter-spacing: -.045em;
+      text-align: center;
+    }
+
+    .intro {
+      max-width: 580px;
+      margin: 12px auto 24px;
+      color: #aab5ca;
+      line-height: 1.6;
+      text-align: center;
+    }
+
+    .panel {
+      padding: clamp(18px, 4vw, 28px);
+      border: 1px solid rgba(180, 198, 226, .15);
+      border-radius: 20px;
+      background: rgba(25, 34, 52, .9);
+      box-shadow: 0 24px 70px rgba(0, 0, 0, .24);
+    }
+
+    .controls-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      align-items: center;
+      gap: 10px;
+    }
+
+    button,
+    .upload-button,
+    select {
+      display: inline-flex;
+      min-height: 44px;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 10px 14px;
+      border: 1px solid rgba(180, 198, 226, .22);
+      border-radius: 10px;
+      background: #222e43;
+      color: #f3f6ff;
+      cursor: pointer;
+      font: inherit;
+      font-size: .9rem;
+      font-weight: 600;
+      transition: background .15s ease, border-color .15s ease, transform .15s ease;
+    }
+
+    select {
+      cursor: pointer;
+    }
+
+    button:hover,
+    .upload-button:hover,
+    select:hover {
+      border-color: #38bdf8;
+      background: #293a54;
+    }
+
+    button:hover,
+    .upload-button:hover {
+      transform: translateY(-1px);
+    }
+
+    button:disabled,
+    select:disabled {
+      cursor: not-allowed;
+      opacity: .5;
+      transform: none;
+    }
+
+    button:focus-visible,
+    .upload-button:focus-within,
+    select:focus-visible {
+      outline: 3px solid #7dd3fc;
+      outline-offset: 2px;
+    }
+
+    button.primary {
+      border-color: #38bdf8;
+      background: #0c78a9;
+      color: white;
+    }
+
+    button.primary:hover {
+      background: #1092c9;
+    }
+
+    input[type="file"] {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      clip-path: inset(50%);
+    }
+
+    .stage {
+      position: relative;
+      display: grid;
+      min-height: 300px;
+      margin-top: 20px;
+      overflow: hidden;
+      place-items: center;
+      border: 1px solid rgba(180, 198, 226, .12);
+      border-radius: 14px;
+      background: #0d1320;
+    }
+
+    .placeholder {
+      max-width: 340px;
+      padding: 30px;
+      color: #8997ae;
+      line-height: 1.6;
+      text-align: center;
+    }
+
+    video,
+    #preview {
+      display: block;
+      width: 100%;
+      height: auto;
+      max-height: 560px;
+      object-fit: contain;
+    }
+
+    canvas {
+      position: absolute;
+      pointer-events: none;
+    }
+
+    #status {
+      min-height: 24px;
+      margin: 14px 0 0;
+      color: #aab5ca;
+      font-size: .92rem;
+      text-align: center;
+      word-break: break-word;
+    }
+
+    #status[data-kind="error"] {
+      color: #fda4af;
+    }
+
+    #status[data-kind="success"] {
+      color: #86efac;
+    }
+
+    .results {
+      display: grid;
+      gap: 10px;
+      margin: 16px 0 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .results:empty {
+      display: none;
+    }
+
+    .result-card {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      padding: 14px 16px;
+      border: 1px solid rgba(56, 189, 248, .25);
+      border-radius: 12px;
+      background: rgba(14, 165, 233, .08);
+    }
+
+    .result-card.female {
+      border-color: rgba(244, 114, 182, .3);
+      background: rgba(244, 114, 182, .08);
+    }
+
+    .result-card.locked {
+      box-shadow: inset 0 0 0 1px rgba(134, 239, 172, .35);
+    }
+
+    .face-title {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-weight: 700;
+      font-size: .95rem;
+      color: #e2e8f0;
+    }
+
+    .lock-badge {
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: .74rem;
+      font-weight: 700;
+      letter-spacing: .04em;
+      background: rgba(134, 239, 172, .18);
+      color: #86efac;
+      border: 1px solid rgba(134, 239, 172, .35);
+    }
+
+    .face-metrics {
+      display: flex;
+      gap: 14px;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+
+    .metric {
+      font-size: .95rem;
+      color: #cbd5e1;
+    }
+
+    .metric strong {
+      color: #ffffff;
+      font-size: 1.05rem;
+    }
+
+    .override-btn {
+      min-height: 32px;
+      padding: 4px 10px;
+      font-size: .8rem;
+      border-radius: 8px;
+    }
+
+    .privacy-note {
+      margin: 18px 0 0;
+      color: #8997ae;
+      font-size: .82rem;
+      line-height: 1.55;
+      text-align: center;
+    }
+  </style>
+</head>
+
+<body>
+  <main>
+    <p class="eyebrow">A small, private demo</p>
+
+    <h1>Face check</h1>
+
+    <p class="intro">
+      Estimates age and gender from detected faces, stabilizes webcam estimates over multiple frames, and lets you override gender manually. Results are approximate and processed locally in your browser.
+    </p>
+
+    <section class="panel" aria-label="Face check tool">
+
+      <div class="controls-row">
+        <button class="primary" id="cameraButton" type="button" disabled>
+          Start camera
+        </button>
+
+        <label class="upload-button" for="imageInput">
+          Choose an image
+        </label>
+
+        <input id="imageInput" type="file" accept="image/*" disabled>
+
+        <button id="reanalyzeButton" type="button" disabled>
+          Re-analyze
+        </button>
+
+        <button id="unlockButton" type="button" disabled>
+          Unlock / Re-scan
+        </button>
+
+        <button id="stopButton" type="button" disabled>
+          Stop camera
+        </button>
+
+        <select id="modelSelect" aria-label="Detection model" disabled>
+          <option value="ssd">SSD MobileNet v1 (Accurate)</option>
+          <option value="tiny">TinyFaceDetector (Fast)</option>
+        </select>
+      </div>
+
+      <div class="stage" id="stage">
+        <p class="placeholder" id="placeholder">
+          Choose an image or start your camera to detect faces, age, and gender.
+        </p>
+
+        <video id="video" autoplay muted playsinline hidden></video>
+
+        <img id="preview" alt="Selected image preview" hidden>
+
+        <canvas id="overlay" aria-hidden="true"></canvas>
+      </div>
+
+      <p id="status" role="status" aria-live="polite">
+        Loading face-api.js…
+      </p>
+
+      <ol class="results" id="resultsList" aria-label="Estimated age and gender results" aria-live="polite"></ol>
+
+      <p class="privacy-note">
+        100% client-side processing via TensorFlow.js / face-api.js + optional Transformers.js gender classifier. Served via VS Code Live Server (127.0.0.1).
+      </p>
+
+    </section>
+  </main>
+
+  <script>
+    const SCRIPT_CDNS = [
+      'https://cdn.jsdelivr.net/npm/face-api.js@0.22.2/dist/face-api.min.js',
+      'https://unpkg.com/face-api.js@0.22.2/dist/face-api.min.js'
+    ];
+
+    const MODEL_URLS = [
+      'https://justadudewhohacks.github.io/face-api.js/models',
+      'https://cdn.jsdelivr.net/gh/justadudewhohacks/face-api.js@master/weights'
+    ];
+
+    const TRANSFORMERS_URL =
+      'https://cdn.jsdelivr.net/npm/@huggingface/transformers@3.8.1';
+
+    const GENDER_MODELS = [
+      'onnx-community/fairface-gender-classification-ONNX',
+      'rizvandwiki/gender-classification-2'
+    ];
+
+    const SMOOTHING_WINDOW = 16;
+    const MIN_SAMPLES_TO_LOCK = 10;
+    const MAX_AGE_MAD_TO_LOCK = 1.5;
+    const MIN_FACE_SIZE = 60;
+
+    const cameraButton = document.getElementById('cameraButton');
+    const stopButton = document.getElementById('stopButton');
+    const reanalyzeButton = document.getElementById('reanalyzeButton');
+    const unlockButton = document.getElementById('unlockButton');
+    const imageInput = document.getElementById('imageInput');
+    const modelSelect = document.getElementById('modelSelect');
+
+    const video = document.getElementById('video');
+    const preview = document.getElementById('preview');
+    const placeholder = document.getElementById('placeholder');
+
+    const overlay = document.getElementById('overlay');
+    const stage = document.getElementById('stage');
+    const status = document.getElementById('status');
+    const resultsList = document.getElementById('resultsList');
+
+    let activeModelUrl = MODEL_URLS[0];
+    let genderClassifier = null;
+    let genderBackendLabel = 'face-api.js fallback';
+
+    let cameraStream = null;
+    let detectionTimer = null;
+    let frameProcessing = false;
+
+    let imageUrl = null;
+    let destroyed = false;
+    let cameraRequestId = 0;
+    let mediaVersion = 0;
+
+    let ssdLoaded = false;
+    let tinyLoaded = false;
+
+    let faceTracks = [];
+    let lastMedia = null;
+    let lastIsLive = false;
+
+    function setStatus(message, kind) {
+      status.textContent = message;
+      status.dataset.kind = kind || '';
+    }
+
+    function resetSmoothing() {
+      faceTracks = [];
+    }
+
+    function clearOverlay() {
+      const ctx = overlay.getContext('2d');
+      ctx.clearRect(0, 0, overlay.width, overlay.height);
+    }
+
+    function clearResults() {
+      resultsList.replaceChildren();
+    }
+
+    function loadScript(src) {
+      return new Promise((resolve, reject) => {
+        const script = document.createElement('script');
+
+        script.src = src;
+        script.async = true;
+
+        script.onload = () => {
+          window.faceapi
+            ? resolve()
+            : reject(new Error('faceapi global missing'));
+        };
+
+        script.onerror = () => {
+          reject(new Error(`Failed to load ${src}`));
+        };
+
+        document.head.appendChild(script);
+      });
+    }
+
+    async function ensureFaceApiScript() {
+      if (window.faceapi) return;
+
+      let lastError;
+
+      for (const url of SCRIPT_CDNS) {
+        try {
+          setStatus(
+            `Loading face-api.js from ${new URL(url).hostname}…`
+          );
+
+          await loadScript(url);
+          return;
+
+        } catch (error) {
+          lastError = error;
+          console.warn(error);
+        }
+      }
+
+      throw lastError || new Error(
+        'Could not load face-api.js from any CDN'
+      );
+    }
+
+    async function loadFromFirstAvailableModelUrl(loaders) {
+      let lastError;
+
+      for (const baseUrl of MODEL_URLS) {
+        try {
+          await Promise.all(
+            loaders.map(net => net.loadFromUri(baseUrl))
+          );
+
+          activeModelUrl = baseUrl;
+          return;
+
+        } catch (error) {
+          lastError = error;
+
+          console.warn(
+            `Model load failed from ${baseUrl}:`,
+            error
+          );
+        }
+      }
+
+      throw lastError || new Error(
+        'Could not load model weights'
+      );
+    }
+
+    async function tryLoadGenderClassifier() {
+      try {
+        setStatus('Loading upgraded gender model (optional)…');
+
+        const { pipeline } = await import(TRANSFORMERS_URL);
+
+        for (const modelId of GENDER_MODELS) {
+          try {
+            genderClassifier = await pipeline(
+              'image-classification',
+              modelId,
+              { dtype: 'q8' }
+            );
+
+            genderBackendLabel =
+              modelId.split('/')[1] || modelId;
+
+            return;
+
+          } catch (error) {
+            console.warn(
+              `Gender model ${modelId} unavailable:`,
+              error
+            );
+          }
+        }
+
+      } catch (error) {
+        console.warn(
+          'Transformers.js gender classifier unavailable, using face-api.js fallback:',
+          error
+        );
+      }
+
+      genderClassifier = null;
+      genderBackendLabel = 'face-api.js fallback';
+    }
+
+    function makePaddedFaceCrop(media, box) {
+      const srcW = media.videoWidth || media.naturalWidth;
+      const srcH = media.videoHeight || media.naturalHeight;
+
+      const padX = box.width * 0.35;
+      const padTop = box.height * 0.45;
+      const padBottom = box.height * 0.25;
+
+      const x = Math.max(0, box.x - padX);
+      const y = Math.max(0, box.y - padTop);
+
+      const w = Math.min(
+        srcW - x,
+        box.width + padX * 2
+      );
+
+      const h = Math.min(
+        srcH - y,
+        box.height + padTop + padBottom
+      );
+
+      const canvas = document.createElement('canvas');
+
+      canvas.width = 224;
+      canvas.height = 224;
+
+      const ctx = canvas.getContext('2d');
+
+      ctx.drawImage(
+        media,
+        x,
+        y,
+        w,
+        h,
+        0,
+        0,
+        224,
+        224
+      );
+
+      return canvas.toDataURL('image/jpeg', 0.9);
+    }
+
+    function normalizeGenderLabel(label = '') {
+      const lower = String(label).toLowerCase();
+
+      if (
+        lower.includes('female') ||
+        lower === 'woman' ||
+        lower === 'f'
+      ) {
+        return 'female';
+      }
+
+      if (
+        lower.includes('male') ||
+        lower === 'man' ||
+        lower === 'm'
+      ) {
+        return 'male';
+      }
+
+      return null;
+    }
+
+    async function predictGenderForCrop(media, detection) {
+      if (genderClassifier) {
+        try {
+          const cropUrl = makePaddedFaceCrop(
+            media,
+            detection.detection.box
+          );
+
+          const predictions = await genderClassifier(
+            cropUrl,
+            { top_k: 2 }
+          );
+
+          if (
+            Array.isArray(predictions) &&
+            predictions.length
+          ) {
+            const top = predictions[0];
+            const mapped = normalizeGenderLabel(top.label);
+
+            if (mapped) {
+              return {
+                gender: mapped,
+                confidence: Math.max(
+                  0,
+                  Math.min(1, top.score || 0)
+                )
+              };
+            }
+          }
+
+        } catch (error) {
+          console.warn(
+            'Gender crop inference fallback:',
+            error
+          );
+        }
+      }
+
+      return {
+        gender:
+          detection.gender === 'female'
+            ? 'female'
+            : 'male',
+
+        confidence: Math.max(
+          0,
+          Math.min(
+            1,
+            detection.genderProbability || 0
+          )
+        )
+      };
+    }
+
+    function stopCamera() {
+      cameraRequestId += 1;
+
+      if (detectionTimer !== null) {
+        window.clearInterval(detectionTimer);
+        detectionTimer = null;
+      }
+
+      if (cameraStream) {
+        cameraStream.getTracks().forEach(track => {
+          track.stop();
+        });
+
+        cameraStream = null;
+      }
+
+      video.onloadedmetadata = null;
+      video.onerror = null;
+      video.srcObject = null;
+
+      stopButton.disabled = true;
+      unlockButton.disabled = true;
+      frameProcessing = false;
+    }
+
+    function showMedia(media) {
+      mediaVersion += 1;
+
+      resetSmoothing();
+
+      placeholder.hidden = true;
+      video.hidden = media !== video;
+      preview.hidden = media !== preview;
+
+      reanalyzeButton.disabled = media !== preview;
+      unlockButton.disabled = media !== video;
+
+      clearOverlay();
+      clearResults();
+
+      return mediaVersion;
+    }
+
+    function getDetectorOptions() {
+      if (modelSelect.value === 'ssd' && ssdLoaded) {
+        return new faceapi.SsdMobilenetv1Options({
+          minConfidence: 0.5,
+          maxResults: 20
+        });
+      }
+
+      return new faceapi.TinyFaceDetectorOptions({
+        inputSize: 608,
+        scoreThreshold: 0.5
+      });
+    }
+
+    function boxIoU(a, b) {
+      const x1 = Math.max(a.x, b.x);
+      const y1 = Math.max(a.y, b.y);
+
+      const x2 = Math.min(
+        a.x + a.width,
+        b.x + b.width
+      );
+
+      const y2 = Math.min(
+        a.y + a.height,
+        b.y + b.height
+      );
+
+      const intersection =
+        Math.max(0, x2 - x1) *
+        Math.max(0, y2 - y1);
+
+      if (intersection === 0) return 0;
+
+      return intersection / (
+        a.width * a.height +
+        b.width * b.height -
+        intersection
+      );
+    }
+
+    function matchTrack(box) {
+      let bestIdx = -1;
+      let bestScore = 0.35;
+
+      faceTracks.forEach((track, index) => {
+        const score = boxIoU(track.box, box);
+
+        if (score > bestScore) {
+          bestScore = score;
+          bestIdx = index;
+        }
+      });
+
+      return bestIdx;
+    }
+
+    function median(arr) {
+      if (!arr.length) return 0;
+
+      const sorted = [...arr].sort(
+        (a, b) => a - b
+      );
+
+      const mid = Math.floor(sorted.length / 2);
+
+      return sorted.length % 2
+        ? sorted[mid]
+        : (sorted[mid - 1] + sorted[mid]) / 2;
+    }
+
+    function smoothAndLockDetections(enriched, isLive) {
+      if (!isLive) {
+        faceTracks = enriched.map(d => ({
+          box: d.box,
+          age: Math.round(d.age),
+          gender: d.gender,
+          genderCertainty: Math.round(
+            d.genderProb * 100
+          ),
+          latestCertainty: Math.round(
+            d.genderProb * 100
+          ),
+          samples: 1,
+          locked: false,
+          manualOverride: false,
+          ages: [d.age],
+          genderVotes: []
+        }));
+
+        return faceTracks;
+      }
+
+      const used = new Set();
+      const nextTracks = [];
+
+      for (const d of enriched) {
+        let idx = matchTrack(d.box);
+
+        if (idx !== -1 && used.has(idx)) {
+          idx = -1;
+        }
+
+        const track = idx !== -1
+          ? faceTracks[idx]
+          : {
+              ages: [],
+              genderVotes: [],
+              locked: false,
+              manualOverride: false,
+              age: Math.round(d.age),
+              gender: d.gender,
+              genderCertainty: Math.round(
+                d.genderProb * 100
+              ),
+              latestCertainty: Math.round(
+                d.genderProb * 100
+              ),
+              samples: 0,
+              box: d.box
+            };
+
+        if (idx !== -1) {
+          used.add(idx);
+        }
+
+        track.box = d.box;
+
+        track.latestCertainty = Math.round(
+          d.genderProb * 100
+        );
+
+        if (!track.locked && !track.manualOverride) {
+          if (
+            Number.isFinite(d.age) &&
+            d.age >= 0 &&
+            d.age <= 100
+          ) {
+            track.ages.push(d.age);
+          }
+
+          if (track.ages.length > SMOOTHING_WINDOW) {
+            track.ages.shift();
+          }
+
+          track.genderVotes.push({
+            gender: d.gender,
+            score: d.genderProb
+          });
+
+          if (
+            track.genderVotes.length >
+            SMOOTHING_WINDOW
+          ) {
+            track.genderVotes.shift();
+          }
+
+          track.samples = track.ages.length;
+
+          if (track.ages.length) {
+            const ageMedian = median(track.ages);
+
+            const deviations = track.ages.map(
+              age => Math.abs(age - ageMedian)
+            );
+
+            const ageMAD = median(deviations);
+
+            track.age = Math.round(ageMedian);
+            track.ageMAD = ageMAD;
+
+            const maleVotes = track.genderVotes.filter(
+              vote => vote.gender === 'male'
+            );
+
+            const femaleVotes = track.genderVotes.filter(
+              vote => vote.gender === 'female'
+            );
+
+            const maleWeight = maleVotes.reduce(
+              (sum, vote) => sum + vote.score,
+              0
+            );
+
+            const femaleWeight = femaleVotes.reduce(
+              (sum, vote) => sum + vote.score,
+              0
+            );
+
+            const winner =
+              maleWeight >= femaleWeight
+                ? 'male'
+                : 'female';
+
+            const totalWeight =
+              maleWeight + femaleWeight;
+
+            track.gender = winner;
+
+            track.genderCertainty = totalWeight > 0
+              ? Math.round(
+                  (
+                    Math.max(maleWeight, femaleWeight) /
+                    totalWeight
+                  ) * 100
+                )
+              : 0;
+
+            const ageIsStable =
+              track.samples >= MIN_SAMPLES_TO_LOCK &&
+              ageMAD <= MAX_AGE_MAD_TO_LOCK;
+
+            if (ageIsStable) {
+              track.locked = true;
+            }
+          }
+        }
+
+        nextTracks.push(track);
+      }
+
+      faceTracks = nextTracks;
+
+      return faceTracks;
+    }
+
+    function renderResults(items, isLive) {
+      resultsList.replaceChildren();
+
+      items.forEach((item, index) => {
+        const li = document.createElement('li');
+
+        li.className =
+          `result-card ${item.gender}` +
+          (item.locked ? ' locked' : '');
+
+        const title = document.createElement('span');
+
+        title.className = 'face-title';
+        title.textContent = `Face ${index + 1}`;
+
+        if (item.manualOverride) {
+          const badge = document.createElement('span');
+
+          badge.className = 'lock-badge';
+          badge.textContent = 'MANUAL';
+
+          title.appendChild(badge);
+
+        } else if (item.locked && isLive) {
+          const badge = document.createElement('span');
+
+          badge.className = 'lock-badge';
+          badge.textContent = 'STABLE';
+
+          title.appendChild(badge);
+        }
+
+        const metrics = document.createElement('div');
+
+        metrics.className = 'face-metrics';
+
+        const ageEl = document.createElement('span');
+
+        ageEl.className = 'metric';
+
+        const stability =
+          isLive && !item.locked
+            ? ` (${item.samples}/${SMOOTHING_WINDOW})`
+            : '';
+
+        ageEl.textContent =
+          `Age: ${item.age} yrs${stability}`;
+
+        const genderEl = document.createElement('span');
+
+        genderEl.className = 'metric';
+
+        const genderLabel =
+          item.gender === 'male'
+            ? 'Male'
+            : 'Female';
+
+        if (item.manualOverride) {
+          genderEl.textContent =
+            `Gender: ${genderLabel} (manual override)`;
+
+        } else {
+          genderEl.textContent =
+            `Gender: ${genderLabel} (${item.genderCertainty}% model score)`;
+        }
+
+        const toggleBtn = document.createElement('button');
+
+        toggleBtn.type = 'button';
+        toggleBtn.className = 'override-btn';
+
+        toggleBtn.textContent =
+          item.gender === 'male'
+            ? 'Set Female'
+            : 'Set Male';
+
+        toggleBtn.addEventListener('click', () => {
+          const track = faceTracks[index];
+
+          if (!track) return;
+
+          track.gender =
+            track.gender === 'male'
+              ? 'female'
+              : 'male';
+
+          track.manualOverride = true;
+          track.locked = true;
+
+          renderResults(faceTracks, lastIsLive);
+
+          if (lastMedia) {
+            const width =
+              lastMedia.videoWidth ||
+              lastMedia.naturalWidth;
+
+            const height =
+              lastMedia.videoHeight ||
+              lastMedia.naturalHeight;
+
+            if (width && height) {
+              drawOverlay(
+                faceTracks,
+                width,
+                height
+              );
+            }
+          }
+        });
+
+        metrics.appendChild(ageEl);
+        metrics.appendChild(genderEl);
+        metrics.appendChild(toggleBtn);
+
+        li.appendChild(title);
+        li.appendChild(metrics);
+
+        resultsList.appendChild(li);
+      });
+    }
+
+    function drawOverlay(items, mediaWidth, mediaHeight) {
+      const stageWidth = Math.max(
+        stage.clientWidth,
+        320
+      );
+
+      const scale = Math.min(
+        stageWidth / mediaWidth,
+        560 / mediaHeight,
+        1
+      );
+
+      const displayWidth = Math.round(
+        mediaWidth * scale
+      );
+
+      const displayHeight = Math.round(
+        mediaHeight * scale
+      );
+
+      overlay.width = mediaWidth;
+      overlay.height = mediaHeight;
+
+      overlay.style.width =
+        displayWidth + 'px';
+
+      overlay.style.height =
+        displayHeight + 'px';
+
+      overlay.style.left = '50%';
+      overlay.style.top = '50%';
+
+      overlay.style.transform =
+        'translate(-50%, -50%)';
+
+      const ctx = overlay.getContext('2d');
+
+      ctx.clearRect(
+        0,
+        0,
+        overlay.width,
+        overlay.height
+      );
+
+      const lineWidth = Math.max(
+        2,
+        Math.round(mediaWidth / 280)
+      );
+
+      const fontSize = Math.max(
+        14,
+        Math.round(mediaWidth / 42)
+      );
+
+      items.forEach(item => {
+        const {
+          x,
+          y,
+          width,
+          height
+        } = item.box;
+
+        const accent =
+          item.gender === 'male'
+            ? '#38bdf8'
+            : '#f472b6';
+
+        const genderLabel =
+          item.gender === 'male'
+            ? 'Male'
+            : 'Female';
+
+        const certaintyTag = item.manualOverride
+          ? 'manual'
+          : `${item.genderCertainty}% gender score`;
+
+        const lockTag = item.manualOverride
+          ? ' • MANUAL'
+          : item.locked
+            ? ' • STABLE'
+            : ` • ${item.samples}/${SMOOTHING_WINDOW}`;
+
+        const text =
+          `${item.age} yrs • ${genderLabel} (${certaintyTag})${lockTag}`;
+
+        ctx.strokeStyle = item.locked
+          ? '#86efac'
+          : accent;
+
+        ctx.lineWidth = lineWidth;
+
+        ctx.strokeRect(
+          x,
+          y,
+          width,
+          height
+        );
+
+        ctx.font =
+          `600 ${fontSize}px Inter, system-ui, sans-serif`;
+
+        const padX = 10;
+
+        const labelWidth =
+          ctx.measureText(text).width +
+          padX * 2;
+
+        const labelHeight =
+          fontSize + 12;
+
+        const labelY =
+          y - labelHeight - 4 >= 0
+            ? y - labelHeight - 4
+            : y + 4;
+
+        ctx.fillStyle = accent;
+
+        ctx.fillRect(
+          x,
+          labelY,
+          labelWidth,
+          labelHeight
+        );
+
+        ctx.fillStyle = '#0f172a';
+        ctx.textBaseline = 'middle';
+
+        ctx.fillText(
+          text,
+          x + padX,
+          labelY + labelHeight / 2
+        );
+      });
+    }
+
+    async function runDetection(media, version, isLive) {
+      if (!window.faceapi) {
+        setStatus(
+          'face-api.js not loaded. Check DevTools Console.',
+          'error'
+        );
+
+        return;
+      }
+
+      const width =
+        media.videoWidth ||
+        media.naturalWidth;
+
+      const height =
+        media.videoHeight ||
+        media.naturalHeight;
+
+      if (!width || !height) return;
+
+      lastMedia = media;
+      lastIsLive = isLive;
+
+      const detections = await faceapi
+        .detectAllFaces(
+          media,
+          getDetectorOptions()
+        )
+        .withAgeAndGender();
+
+      if (
+        destroyed ||
+        version !== mediaVersion ||
+        (isLive && !cameraStream)
+      ) {
+        return;
+      }
+
+      if (detections.length === 0) {
+        if (isLive) {
+          resetSmoothing();
+        }
+
+        clearOverlay();
+        clearResults();
+
+        setStatus(
+          isLive
+            ? 'No face detected yet — try better lighting or move closer.'
+            : 'No face found in image.'
+        );
+
+        return;
+      }
+
+      const usableDetections = detections.filter(d => {
+        const box = d.detection.box;
+
+        return (
+          box.width >= MIN_FACE_SIZE &&
+          box.height >= MIN_FACE_SIZE &&
+          Number.isFinite(d.age) &&
+          d.age >= 0 &&
+          d.age <= 100
+        );
+      });
+
+      if (usableDetections.length === 0) {
+        if (isLive) {
+          resetSmoothing();
+        }
+
+        clearOverlay();
+        clearResults();
+
+        setStatus(
+          'Faces detected, but they are too small for a useful estimate. Try a closer or clearer image.'
+        );
+
+        return;
+      }
+
+      const enriched = [];
+
+      for (const detection of usableDetections) {
+        const gender = await predictGenderForCrop(
+          media,
+          detection
+        );
+
+        enriched.push({
+          box: detection.detection.box,
+          age: detection.age,
+          gender: gender.gender,
+          genderProb: gender.confidence
+        });
+      }
+
+      if (
+        destroyed ||
+        version !== mediaVersion ||
+        (isLive && !cameraStream)
+      ) {
+        return;
+      }
+
+      const smoothed = smoothAndLockDetections(
+        enriched,
+        isLive
+      );
+
+      drawOverlay(
+        smoothed,
+        width,
+        height
+      );
+
+      renderResults(
+        smoothed,
+        isLive
+      );
+
+      const faceWord =
+        smoothed.length === 1
+          ? 'face'
+          : 'faces';
+
+      const allLocked =
+        isLive &&
+        smoothed.length > 0 &&
+        smoothed.every(track => track.locked);
+
+      setStatus(
+        allLocked
+          ? `Age estimates stabilized for ${smoothed.length} ${faceWord}. Click Unlock / Re-scan to re-check.`
+          : isLive
+            ? `Tracking ${smoothed.length} ${faceWord} (${genderBackendLabel}) — stabilizing estimates…`
+            : `Detected ${smoothed.length} ${faceWord} (${genderBackendLabel}). Age estimate generated.`,
+        'success'
+      );
+    }
+
+    async function ensureSsdLoaded() {
+      if (ssdLoaded) return true;
+
+      setStatus('Downloading SSD MobileNet v1 weights…');
+
+      try {
+        await loadFromFirstAvailableModelUrl([
+          faceapi.nets.ssdMobilenetv1
+        ]);
+
+        ssdLoaded = true;
+
+        return true;
+
+      } catch (error) {
+        console.error(error);
+
+        setStatus(
+          `SSD load failed: ${error.message}. Falling back to TinyFaceDetector.`,
+          'error'
+        );
+
+        modelSelect.value = 'tiny';
+
+        return false;
+      }
+    }
+
+    async function loadModels() {
+      try {
+        await ensureFaceApiScript();
+
+        setStatus(
+          'Downloading face & age/gender weights…'
+        );
+
+        await loadFromFirstAvailableModelUrl([
+          faceapi.nets.ageGenderNet,
+          faceapi.nets.ssdMobilenetv1
+        ]);
+
+        ssdLoaded = true;
+
+        try {
+          await faceapi.nets.tinyFaceDetector.loadFromUri(
+            activeModelUrl
+          );
+
+          tinyLoaded = true;
+
+        } catch (error) {
+          console.warn(
+            'TinyFaceDetector unavailable:',
+            error
+          );
+        }
+
+        if (destroyed) return;
+
+        await tryLoadGenderClassifier();
+
+        if (destroyed) return;
+
+        cameraButton.disabled = false;
+        imageInput.disabled = false;
+        modelSelect.disabled = false;
+
+        setStatus(
+          `Ready (${genderBackendLabel}). Start camera or pick an image.`,
+          'success'
+        );
+
+      } catch (error) {
+        console.error(
+          'Model loading failed:',
+          error
+        );
+
+        setStatus(
+          `Model load error: ${error.message || 'Check network / ad-blocker / DevTools Console.'}`,
+          'error'
+        );
+      }
+    }
+
+    async function requestCameraStream() {
+      const ideal = {
+        video: {
+          facingMode: 'user',
+          width: { ideal: 1280 },
+          height: { ideal: 720 }
+        },
+        audio: false
+      };
+
+      try {
+        return await navigator.mediaDevices.getUserMedia(
+          ideal
+        );
+
+      } catch (error) {
+        if (
+          error.name === 'OverconstrainedError' ||
+          error.name === 'ConstraintNotSatisfiedError'
+        ) {
+          return navigator.mediaDevices.getUserMedia({
+            video: true,
+            audio: false
+          });
+        }
+
+        throw error;
+      }
+    }
+
+    async function startCamera() {
+      stopCamera();
+
+      const requestId = cameraRequestId;
+
+      cameraButton.disabled = true;
+
+      if (imageUrl) {
+        URL.revokeObjectURL(imageUrl);
+        imageUrl = null;
+      }
+
+      preview.removeAttribute('src');
+
+      const version = showMedia(video);
+
+      if (!navigator.mediaDevices?.getUserMedia) {
+        setStatus(
+          'getUserMedia unavailable. Open via VS Code Live Server (127.0.0.1) or HTTPS.',
+          'error'
+        );
+
+        cameraButton.disabled = destroyed;
+
+        return;
+      }
+
+      try {
+        const stream = await requestCameraStream();
+
+        if (
+          requestId !== cameraRequestId ||
+          destroyed
+        ) {
+          stream.getTracks().forEach(track => {
+            track.stop();
+          });
+
+          return;
+        }
+
+        cameraStream = stream;
+        video.srcObject = cameraStream;
+
+        if (
+          video.readyState <
+          HTMLMediaElement.HAVE_METADATA
+        ) {
+          await new Promise((resolve, reject) => {
+            video.onloadedmetadata = () => resolve();
+
+            video.onerror = () => {
+              reject(
+                new Error(
+                  'Video element failed to load stream'
+                )
+              );
+            };
+          });
+        }
+
+        await video.play();
+
+        if (
+          requestId !== cameraRequestId ||
+          destroyed
+        ) {
+          return;
+        }
+
+        stopButton.disabled = false;
+        unlockButton.disabled = false;
+
+        setStatus(
+          'Camera live — scanning for faces…'
+        );
+
+        detectionTimer = window.setInterval(async () => {
+          if (
+            frameProcessing ||
+            video.readyState <
+            HTMLMediaElement.HAVE_CURRENT_DATA
+          ) {
+            return;
+          }
+
+          frameProcessing = true;
+
+          try {
+            await runDetection(
+              video,
+              version,
+              true
+            );
+
+          } catch (error) {
+            console.error(
+              'Detection loop error:',
+              error
+            );
+
+            setStatus(
+              `Detection error: ${error.message}`,
+              'error'
+            );
+
+          } finally {
+            frameProcessing = false;
+          }
+        }, 350);
+
+      } catch (error) {
+        if (requestId !== cameraRequestId) {
+          return;
+        }
+
+        stopCamera();
+
+        console.error(
+          'getUserMedia error:',
+          error
+        );
+
+        const errorMessages = {
+          NotAllowedError:
+            'Camera permission denied in Chrome.',
+
+          NotFoundError:
+            'No camera detected on this device.',
+
+          NotReadableError:
+            'Camera is busy in another app (Zoom/Teams/tab) or blocked by OS.'
+        };
+
+        setStatus(
+          errorMessages[error.name] ||
+          `Camera error (${error.name}): ${error.message}`,
+          'error'
+        );
+
+      } finally {
+        cameraButton.disabled = destroyed;
+      }
+    }
+
+    unlockButton.addEventListener('click', async () => {
+      resetSmoothing();
+
+      setStatus(
+        'Unlocked — re-scanning age & gender…'
+      );
+
+      if (!video.hidden && cameraStream) {
+        await runDetection(
+          video,
+          mediaVersion,
+          true
+        );
+      }
+    });
+
+    modelSelect.addEventListener('change', async () => {
+      modelSelect.disabled = true;
+
+      if (modelSelect.value === 'ssd') {
+        await ensureSsdLoaded();
+
+      } else {
+        if (!tinyLoaded) {
+          try {
+            await faceapi.nets.tinyFaceDetector.loadFromUri(
+              activeModelUrl
+            );
+
+            tinyLoaded = true;
+
+          } catch (error) {
+            console.error(error);
+
+            setStatus(
+              'TinyFaceDetector could not load.',
+              'error'
+            );
+          }
+        }
+      }
+
+      resetSmoothing();
+
+      modelSelect.disabled = false;
+
+      if (
+        !preview.hidden &&
+        preview.complete &&
+        preview.naturalWidth
+      ) {
+        await runDetection(
+          preview,
+          mediaVersion,
+          false
+        );
+      }
+
+      if (
+        !video.hidden &&
+        cameraStream
+      ) {
+        setStatus(
+          'Detector changed — scanning again…'
+        );
+      }
+    });
+
+    reanalyzeButton.addEventListener('click', async () => {
+      if (
+        !preview.hidden &&
+        preview.complete &&
+        preview.naturalWidth
+      ) {
+        resetSmoothing();
+
+        setStatus(
+          'Re-analyzing image…'
+        );
+
+        await runDetection(
+          preview,
+          mediaVersion,
+          false
+        );
+      }
+    });
+
+    cameraButton.addEventListener(
+      'click',
+      startCamera
+    );
+
+    stopButton.addEventListener('click', () => {
+      stopCamera();
+
+      mediaVersion += 1;
+
+      resetSmoothing();
+      clearOverlay();
+      clearResults();
+
+      video.hidden = true;
+      placeholder.hidden = false;
+
+      setStatus('Camera stopped.');
+    });
+
+    imageInput.addEventListener('change', () => {
+      const file = imageInput.files?.[0];
+
+      if (!file) return;
+
+      if (!file.type.startsWith('image/')) {
+        setStatus(
+          'Please choose a valid image file.',
+          'error'
+        );
+
+        imageInput.value = '';
+
+        return;
+      }
+
+      stopCamera();
+
+      if (imageUrl) {
+        URL.revokeObjectURL(imageUrl);
+      }
+
+      imageUrl = URL.createObjectURL(file);
+
+      const version = showMedia(preview);
+
+      preview.onload = async () => {
+        setStatus('Analyzing image…');
+
+        try {
+          await runDetection(
+            preview,
+            version,
+            false
+          );
+
+        } catch (error) {
+          console.error(error);
+
+          setStatus(
+            `Image analysis failed: ${error.message}`,
+            'error'
+          );
+        }
+      };
+
+      preview.onerror = () => {
+        setStatus(
+          'Could not open this image.',
+          'error'
+        );
+      };
+
+      preview.src = imageUrl;
+    });
+
+    window.addEventListener('beforeunload', () => {
+      destroyed = true;
+
+      stopCamera();
+
+      if (imageUrl) {
+        URL.revokeObjectURL(imageUrl);
+      }
+    });
+
+    window.addEventListener(
+      'load',
+      loadModels
+    );
+  </script>
+</body>
+</html>
