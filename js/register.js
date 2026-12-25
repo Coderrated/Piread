@@ -137,6 +137,8 @@ const isLoggedIn = currentUser !== null;
 
 if (!isLoggedIn && currentPage === "create.html") {
     window.location.replace("login-create.html");
+} else if (!isLoggedIn && currentPage === "bookmark.html") {
+    window.location.replace("login.html");
 }
 
 if (isLoggedIn) {
